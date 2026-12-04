@@ -9,6 +9,7 @@
 | :--- | :--- | :--- |
 | Фомін Т. В. | `@0ffmama` | Інженер з тестування (ІТ) |
 | Гонтар М. П. | `@riply-a` | Тест-аналітик (ТА) |
+| Бугай Д. С. | `@fialkaaw` | Керівник тестування + Скрам-майстер (КТ/СМ) |
 
 ## 1. Вимоги до робочого місця
 | Що | Версія | Перевірка |
@@ -41,10 +42,24 @@ docs/sprint1 … sprint4/                   досьє якості за спр�
 ## 4. Тести та автори
 | Тест-клас | Вимоги | Тестів | Автор | Рецензент |
 | :--- | :--- | :--- | :--- | :--- |
+| LoanCalculatorTest | BL-10, BL-20, BL-30 | 5 | Гонтар М. П. | Бугай Д. С. |
+| TransferValidatorTest | BL-40, BL-50 | 9 | Бугай Д. С. | Фомін Т. В. |
+| AccountLedgerTest | BL-70, BL-80 | 6 | Фомін Т. В. | Гонтар М. П. |
+| ui/LoginTest, RegistrationTest, OpenAccountTest, TransferTest | TC-005, 006, 003, 018, 020 | 5 | Фомін Т. В. | Гонтар М. П. |
+| ExampleTest, ui/SmokeUiTest | зразки пакета, у норматив не входять | 3 | — | — |
+
+Остання збірка: `Tests run: 54, Failures: 10, Errors: 0` — усі падіння відповідають дефектам модуля нижче ([протокол](docs/sprint4/surefire-summary.md)).
 
 ## 5. Дефекти модуля v1
 | Bug ID | Вимога | Тест | Severity |
 | :--- | :--- | :--- | :--- |
+| [BUG-16](https://github.com/0ffmama/FinKit/issues/16) | BL-10 | LoanCalculatorTest#monthlyPaymentMatchesAnnuityFormula | Major |
+| [BUG-17](https://github.com/0ffmama/FinKit/issues/17) | BL-30 | LoanCalculatorTest#boundaryParametersAreAccepted | Major |
+| [BUG-18](https://github.com/0ffmama/FinKit/issues/18) | BL-40 | TransferValidatorTest#dailyTotalUpToLimitIsAllowed | Major |
+| [BUG-19](https://github.com/0ffmama/FinKit/issues/19) | BL-50 | TransferValidatorTest#invalidToIbanIsReported | Critical |
+| [BUG-20](https://github.com/0ffmama/FinKit/issues/20) | BL-70 | AccountLedgerTest#withdrawUpToBalanceIsAllowed | Major |
+| [BUG-21](https://github.com/0ffmama/FinKit/issues/21) | BL-70 | AccountLedgerTest#historyIsInChronologicalOrder | Normal |
+| [BUG-22](https://github.com/0ffmama/FinKit/issues/22) | BL-70 | AccountLedgerTest#overdraftIsRejectedAndBalanceUnchanged | Minor |
 
 ## 6. Документи
 [Статут](docs/team/charter.md) · [План С4](docs/sprint4/plan.md) · [Матриця покриття BL](docs/sprint4/coverage-matrix.md) · [UI-сценарії](docs/sprint4/ui-scenarios.md) · [Таблиця задач С4](docs/sprint4/task-board.xlsx) · [Досьє v4 «Автоматизація»](docs/sprint4/README.md) · [Code review](docs/sprint4/code-review.md)
