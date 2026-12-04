@@ -62,4 +62,4 @@ docs/sprint1 … sprint4/                   досьє якості за спр�
 | [BUG-22](https://github.com/0ffmama/FinKit/issues/22) | BL-70 | AccountLedgerTest#overdraftIsRejectedAndBalanceUnchanged | Minor |
 
 ## 6. Документи
-[Статут](docs/team/charter.md) · [План С4](docs/sprint4/plan.md) · [Матриця покриття BL](docs/sprint4/coverage-matrix.md) · [UI-сценарії](docs/sprint4/ui-scenarios.md) · [Таблиця задач С4](docs/sprint4/task-board.xlsx) · [Досьє v4 «Автоматизація»](docs/sprint4/README.md) · [Code review](docs/sprint4/code-review.md)
+[Статут](docs/team/charter.md) · [План С4](docs/sprint4/plan.md) · [Матриця покриття BL](docs/sprint4/coverage-matrix.md) · [UI-сценарії](docs/sprint4/ui-scenarios.md) · [Таблиця задач С4](docs/sprint4/task-board.md) · [Досьє v4 «Автоматизація»](docs/sprint4/README.md) · [Code review](docs/sprint4/code-review.md)

@@ -12,7 +12,7 @@
 
 ## 2. Артефакти
 * [README репозиторію](../../README.md) — збірка, запуск, структура, автори тестів
-* [plan.md](./plan.md) — план спринта · [task-board.xlsx](./task-board.xlsx) — таблиця задач
+* [plan.md](./plan.md) — план спринта · [task-board.md](./task-board.md) — таблиця задач (Google Sheets)
 * [coverage-matrix.md](./coverage-matrix.md) — матриця «BL-вимога → правило → тести → рецензент»
 * [ui-scenarios.md](./ui-scenarios.md) — UI-сценарії: TC → кроки, локатори, очікування, тест-метод
 * [surefire-summary.md](./surefire-summary.md) — протокол запуску; повні звіти — `target/surefire-reports/` після `mvn clean test`
