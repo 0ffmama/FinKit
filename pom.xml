@@ -6,9 +6,9 @@
 
   <groupId>ua.kpi.tzyapz</groupId>
   <artifactId>finkit-module</artifactId>
-  <version>1.0.0</version>
+  <version>2.0.0</version>
   <packaging>jar</packaging>
-  <name>ТЗЯПЗ · «ФінКит» — модуль бізнес-логіки v1 (кредитний калькулятор, валідація переказів, книга рахунку)</name>
+  <name>ТЗЯПЗ · «ФінКит» — модуль бізнес-логіки v2 (кредитний калькулятор, валідація переказів, книга рахунку)</name>
 
   <properties>
     <maven.compiler.release>17</maven.compiler.release>
