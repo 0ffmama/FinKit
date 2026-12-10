@@ -1,15 +1,15 @@
 # qa-finkit — автотести продукту «ФінКит»
 
 **Дисципліна:** Технології забезпечення якості програмних засобів · **Команда:** Група F · **Продукт:** П2 «ФінКит» (`finkit`)
-**Модуль:** `finkit-module` v1.0.0 (бізнес-логіка, вимоги BL-10…BL-80) · **Demo:** [ParaBank](https://parabank.parasoft.com/parabank/index.htm)
+**Модуль:** `finkit-module` v2.0.0 (бізнес-логіка, вимоги BL-10…BL-80; v1.0.0 — до спринта 5, тег `v1-sprint4`) · **Demo:** [ParaBank](https://parabank.parasoft.com/parabank/index.htm)
 **Трекер дефектів:** [GitHub Issues](https://github.com/0ffmama/FinKit/issues) (дефекти модуля — мітка `module`)
 
 ## Команда
-| Учасник | GitHub | Роль у Спринті 4 |
-| :--- | :--- | :--- |
-| Фомін Т. В. | `@0ffmama` | Інженер з тестування (ІТ) |
-| Гонтар М. П. | `@riply-a` | Тест-аналітик (ТА) |
-| Бугай Д. С. | `@fialkaaw` | Керівник тестування + Скрам-майстер (КТ/СМ) |
+| Учасник | GitHub | Роль у Спринті 4 | Роль у Спринті 5 |
+| :--- | :--- | :--- | :--- |
+| Фомін Т. В. | `@0ffmama` | Інженер з тестування (ІТ) | Керівник тестування + Скрам-майстер (КТ/СМ) |
+| Гонтар М. П. | `@riply-a` | Тест-аналітик (ТА) | Інженер з тестування (ІТ) |
+| Бугай Д. С. | `@fialkaaw` | Керівник тестування + Скрам-майстер (КТ/СМ) | Тест-аналітик (ТА) |
 
 ## 1. Вимоги до робочого місця
 | Що | Версія | Перевірка |
@@ -27,16 +27,16 @@ mvn test -DexcludedGroups=none                   # юніт + UI (headless)
 mvn test -Dtest=AccountLedgerTest                # один клас
 mvn test -DexcludedGroups=none -Dtest=SmokeUiTest -Dheaded=true   # UI з видимим браузером
 ```
-`BUILD FAILURE` після `mvn clean test` очікуваний: його дають 10 червоних тестів, що фіксують дефекти модуля v1 (розділ 5). Звіти: `target/surefire-reports/` (`*.txt` — підсумок, `TEST-*.xml` — усі тести). Протокол запуску — [docs/sprint4/surefire-summary.md](docs/sprint4/surefire-summary.md).
+`BUILD FAILURE` після `mvn clean test` очікуваний: на v2 його дають 4 червоні тести — 3 невиправлені дефекти модуля і 1 регресія (розділ 5). Звіти: `target/surefire-reports/`. Збережені звіти обох версій — [docs/sprint5/surefire-v1/](docs/sprint5/surefire-v1/) і [surefire-v2/](docs/sprint5/surefire-v2/); протокол v1 — [docs/sprint4/surefire-summary.md](docs/sprint4/surefire-summary.md).
 
 ## 3. Структура
 ```
 pom.xml                                   JDK 17, JUnit 5.10, Selenium 4.21, Surefire 3.2
-src/main/java/ua/kpi/tzyapz/finkit/       модуль v1: LoanCalculator, TransferValidator, AccountLedger (+ TransferError, LedgerEntry)
+src/main/java/ua/kpi/tzyapz/finkit/       модуль v2: LoanCalculator, TransferValidator, AccountLedger (+ TransferError, LedgerEntry)
 src/test/java/ua/kpi/tzyapz/finkit/       юніт-тести: по класу на клас модуля
 src/test/java/ua/kpi/tzyapz/finkit/ui/    WebDriver-тести (тег ui)
 selenium-ide/                             проєкт Selenium IDE (*.side) і експорт у Java (export/, не збирається)
-docs/sprint1 … sprint4/                   досьє якості за спринтами
+docs/sprint1 … sprint5/                   досьє якості за спринтами
 ```
 
 ## 4. Тести та автори
@@ -48,18 +48,23 @@ docs/sprint1 … sprint4/                   досьє якості за спр�
 | ui/LoginTest, RegistrationTest, OpenAccountTest, TransferTest | TC-005, 006, 003, 018, 020 | 5 | Фомін Т. В. | Гонтар М. П. |
 | ExampleTest, ui/SmokeUiTest | зразки пакета, у норматив не входять | 3 | — | — |
 
-Остання збірка: `Tests run: 54, Failures: 10, Errors: 0` — усі падіння відповідають дефектам модуля нижче ([протокол](docs/sprint4/surefire-summary.md)).
+Збірка на v1: `Tests run: 54, Failures: 10`; на v2: `Tests run: 54, Failures: 4, Errors: 1` (Error — UI-02, дефект demo BUG-26) — кожне падіння відповідає дефекту (порівняння по тестах — [regression-log.xlsx](docs/sprint5/regression-log.xlsx), аркуш «JUnit v1↔v2»).
 
-## 5. Дефекти модуля v1
-| Bug ID | Вимога | Тест | Severity |
-| :--- | :--- | :--- | :--- |
-| [BUG-16](https://github.com/0ffmama/FinKit/issues/16) | BL-10 | LoanCalculatorTest#monthlyPaymentMatchesAnnuityFormula | Major |
-| [BUG-17](https://github.com/0ffmama/FinKit/issues/17) | BL-30 | LoanCalculatorTest#boundaryParametersAreAccepted | Major |
-| [BUG-18](https://github.com/0ffmama/FinKit/issues/18) | BL-40 | TransferValidatorTest#dailyTotalUpToLimitIsAllowed | Major |
-| [BUG-19](https://github.com/0ffmama/FinKit/issues/19) | BL-50 | TransferValidatorTest#invalidToIbanIsReported | Critical |
-| [BUG-20](https://github.com/0ffmama/FinKit/issues/20) | BL-70 | AccountLedgerTest#withdrawUpToBalanceIsAllowed | Major |
-| [BUG-21](https://github.com/0ffmama/FinKit/issues/21) | BL-70 | AccountLedgerTest#historyIsInChronologicalOrder | Normal |
-| [BUG-22](https://github.com/0ffmama/FinKit/issues/22) | BL-70 | AccountLedgerTest#overdraftIsRejectedAndBalanceUnchanged | Minor |
+## 5. Дефекти модуля (статус після регресії v2, 07.12.2026)
+| Bug ID | Вимога | Тест | Severity | Статус |
+| :--- | :--- | :--- | :--- | :--- |
+| [BUG-16](https://github.com/0ffmama/FinKit/issues/16) | BL-10 | LoanCalculatorTest#monthlyPaymentMatchesAnnuityFormula | Major | Closed (verified) |
+| [BUG-17](https://github.com/0ffmama/FinKit/issues/17) | BL-30 | LoanCalculatorTest#boundaryParametersAreAccepted | Major | Closed (verified) |
+| [BUG-18](https://github.com/0ffmama/FinKit/issues/18) | BL-40 | TransferValidatorTest#dailyTotalUpToLimitIsAllowed | Major | **Reopened** |
+| [BUG-19](https://github.com/0ffmama/FinKit/issues/19) | BL-50 | TransferValidatorTest#invalidToIbanIsReported | Critical | Closed (verified) |
+| [BUG-20](https://github.com/0ffmama/FinKit/issues/20) | BL-70 | AccountLedgerTest#withdrawUpToBalanceIsAllowed | Major | **Reopened** |
+| [BUG-21](https://github.com/0ffmama/FinKit/issues/21) | BL-70 | AccountLedgerTest#historyIsInChronologicalOrder | Normal | Closed (verified) |
+| [BUG-22](https://github.com/0ffmama/FinKit/issues/22) | BL-70 | AccountLedgerTest#overdraftIsRejectedAndBalanceUnchanged | Minor | **Reopened** |
+| BUG-23 (регресія v2) | BL-40 | TransferValidatorTest#amountEqualToBalanceIsAllowed | Major | **New** |
+
+Дефекти demo-застосунку — трекер з міткою `sprint:3`; зведення всіх 25 дефектів і статусів; регресійні дефекти demo BUG-24…27 — [defects-regression.md](docs/sprint5/defects-regression.md) — [traceability-matrix.xlsx](docs/sprint5/traceability-matrix.xlsx), аркуш «Дефекти».
 
 ## 6. Документи
 [Статут](docs/team/charter.md) · [План С4](docs/sprint4/plan.md) · [Матриця покриття BL](docs/sprint4/coverage-matrix.md) · [UI-сценарії](docs/sprint4/ui-scenarios.md) · [Таблиця задач С4](docs/sprint4/task-board.md) · [Досьє v4 «Автоматизація»](docs/sprint4/README.md) · [Code review](docs/sprint4/code-review.md)
+
+**Спринт 5:** [план](docs/sprint5/plan.md) · [план регресії](docs/sprint5/regression-plan.md) · [журнал регресії](docs/sprint5/regression-log.xlsx) · [матриця простежуваності](docs/sprint5/traceability-matrix.xlsx) · [регресійні дефекти](docs/sprint5/defects-regression.md) · [**Звіт про якість**](docs/sprint5/quality-report.pdf) ([docx](docs/sprint5/quality-report.docx)) · [презентація](docs/sprint5/presentation.pdf) · [рецензія](docs/sprint5/review-checklist.md) · [ретро семестру](docs/sprint5/retro-semester.md) · [задачі](docs/sprint5/tasks.md)
