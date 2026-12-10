@@ -4,7 +4,7 @@
 **Команда:** Група F  
 **Продукт:** П2 «ФінКит» (`finkit`) — онлайн-банкінг для фізичних осіб  
 **Дата завершення спринта:** 19.10.2026  
-**Репозиторій команди:** [https://github.com/0ffmama/FinKit](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2F0ffmama%2FFinKit)
+**Репозиторій команди:** [https://github.com/0ffmama/FinKit](https://github.com/0ffmama/FinKit)
 
 ## 1. Склад команди та ролі у Спринті 2 (за ротацією Статуту)
 
@@ -16,14 +16,16 @@
 
 ## 2. Структура артефактів Спринта 2 у папці `docs/sprint2/`
 
-* [requirements-defects.md](https://www.google.com/search?q=.%2Frequirements-defects.md) — Реєстр дефектів вимог специфікації `SRS_02_ФінКит` (версія 1.0): містить матрицю розподілу розділів, зведену статистику, повний Реєстр на 24 підтверджені дефекти (по 4 на кожний із 6 критеріїв якості вимог) + 2 відхилені записи та протокол обговорення спірних питань.
-* [SRS-1.1.md](https://www.google.com/search?q=.%2FSRS-1.1.md) — Виправлена специфікація вимог до програмного продукту «ФінКит» (версія 1.1 після аудиту) з повним **Журналом змін** на початку (без перенумерації наявних ідентифікаторів вимог).
-* [test-plan.md](https://www.google.com/search?q=.%2Ftest-plan.md) — План тестування продукту «ФінКит» (межі тестування, усі 7 обов'язкових рівнів тестування, 16 застосовних типів із пріоритетами та 8 незастосовних типів із обґрунтуванням природою продукту, тестові дані з префіксом `GD-`, аналіз ризиків).
-* [tasks.md](https://www.google.com/search?q=.%2Ftasks.md) — Таблиця розподілу задач Спринта 2 (Шаблон 2), матриця подвійного незалежного аудиту розділів `SRS 1.0` та покроковий план роботи команди.
-* [retro-sprint2.md](https://www.google.com/search?q=.%2Fretro-sprint2.md) — Протокол ретроспективи Спринта 2 за схемою `Start / Stop / Continue` та рішеннями на Спринт 3.
+* [SRS-1.0.pdf](./SRS-1.0.pdf) — вихідна специфікація замовника `SRS_02_ФінКит` (версія 1.0) для аудиту.
+* [dossier-v2.pptx](./dossier-v2.pptx) — презентація Досьє якості v2 для Демо.
+* [requirements-defects.md](./requirements-defects.md) — Реєстр дефектів вимог специфікації `SRS_02_ФінКит` (версія 1.0): містить матрицю розподілу розділів, зведену статистику, повний Реєстр на 24 підтверджені дефекти (по 4 на кожний із 6 критеріїв якості вимог) + 2 відхилені записи та протокол обговорення спірних питань.
+* [SRS-1.1.md](./SRS-1.1.md) — Виправлена специфікація вимог до програмного продукту «ФінКит» (версія 1.1 після аудиту) з повним **Журналом змін** на початку (без перенумерації наявних ідентифікаторів вимог).
+* [test-plan.md](./test-plan.md) — План тестування продукту «ФінКит» (межі тестування, усі 7 обов'язкових рівнів тестування, 16 застосовних типів із пріоритетами та 8 незастосовних типів із обґрунтуванням природою продукту, тестові дані з префіксом `GD-`, аналіз ризиків).
+* [tasks.md](./tasks.md) — Таблиця розподілу задач Спринта 2 (Шаблон 2), матриця подвійного незалежного аудиту розділів `SRS 1.0` та покроковий план роботи команди.
+* [retro.md](./retro.md) — Протокол ретроспективи Спринта 2 за схемою `Start / Stop / Continue` та рішеннями на Спринт 3.
 
 ## 3. Посилання на робочі таблиці в Google Sheets
 
-* **Таблиця розподілу задач Спринта 2 (Google Sheets):** [Відкрити таблицю задач Спринта 2](https://www.google.com/search?q=https%3A%2F%2Fdocs.google.com%2Fspreadsheets%2Fd%2F1e3rU4JeDGX8z15drvOkh8KpavnMSeXvTr_u2jHTqmFE%2Fedit%3Fusp%3Dsharing)
-* **Реєстр дефектів вимог — «Аудит вимог» (Google Sheets):** [Відкрити таблицю аудиту вимог](https://www.google.com/search?q=https%3A%2F%2Fdocs.google.com%2Fspreadsheets%2Fd%2F1GG0TmPGvUMXiHqs6riyn81gEejWyIBqWZXw-kZFv1Ic%2Fedit%3Fusp%3Dsharing)
-* **Поточна версія продукту (demo-застосунок):** [ParaBank](https://www.google.com/search?q=https%3A%2F%2Fparabank.parasoft.com%2Fparabank%2Findex.htm) (резерв — [GlobalSQA Banking Project](https://www.google.com/search?q=https%3A%2F%2Fwww.globalsqa.com%2FangularJs-protractor%2FBankingProject%2F))
+* **Таблиця розподілу задач Спринта 2 (Google Sheets):** [Відкрити таблицю задач Спринта 2](https://docs.google.com/spreadsheets/d/1e3rU4JeDGX8z15drvOkh8KpavnMSeXvTr_u2jHTqmFE/edit?usp=sharing)
+* **Реєстр дефектів вимог — «Аудит вимог» (Google Sheets):** [Відкрити таблицю аудиту вимог](https://docs.google.com/spreadsheets/d/1GG0TmPGvUMXiHqs6riyn81gEejWyIBqWZXw-kZFv1Ic/edit?usp=sharing)
+* **Поточна версія продукту (demo-застосунок):** [ParaBank](https://parabank.parasoft.com/parabank/index.htm) (резерв — [GlobalSQA Banking Project](https://www.globalsqa.com/angularJs-protractor/BankingProject/))

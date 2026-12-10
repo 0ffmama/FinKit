@@ -1,4 +1,4 @@
-# qa-finkit — автотести продукту «ФінКит»
+# FinKit — забезпечення якості продукту «ФінКит»
 
 **Дисципліна:** Технології забезпечення якості програмних засобів · **Команда:** Група F · **Продукт:** П2 «ФінКит» (`finkit`)
 **Модуль:** `finkit-module` v2.0.0 (бізнес-логіка, вимоги BL-10…BL-80; v1.0.0 — до спринта 5, тег `v1-sprint4`) · **Demo:** [ParaBank](https://parabank.parasoft.com/parabank/index.htm)
@@ -62,9 +62,12 @@ docs/sprint1 … sprint5/                   досьє якості за спр�
 | [BUG-22](https://github.com/0ffmama/FinKit/issues/22) | BL-70 | AccountLedgerTest#overdraftIsRejectedAndBalanceUnchanged | Minor | **Reopened** |
 | BUG-23 (регресія v2) | BL-40 | TransferValidatorTest#amountEqualToBalanceIsAllowed | Major | **New** |
 
-Дефекти demo-застосунку — трекер з міткою `sprint:3`; зведення всіх 25 дефектів і статусів; регресійні дефекти demo BUG-24…27 — [defects-regression.md](docs/sprint5/defects-regression.md) — [traceability-matrix.xlsx](docs/sprint5/traceability-matrix.xlsx), аркуш «Дефекти».
+Дефекти demo-застосунку (BUG-01…15) — у трекері з міткою `sprint:3`; регресійні дефекти demo BUG-24…27 — [defects-regression.md](docs/sprint5/defects-regression.md). Зведення всіх 25 дефектів і статусів — [traceability-matrix.xlsx](docs/sprint5/traceability-matrix.xlsx), аркуш «Дефекти».
 
 ## 6. Документи
-[Статут](docs/team/charter.md) · [План С4](docs/sprint4/plan.md) · [Матриця покриття BL](docs/sprint4/coverage-matrix.md) · [UI-сценарії](docs/sprint4/ui-scenarios.md) · [Таблиця задач С4](docs/sprint4/task-board.md) · [Досьє v4 «Автоматизація»](docs/sprint4/README.md) · [Code review](docs/sprint4/code-review.md)
-
-**Спринт 5:** [план](docs/sprint5/plan.md) · [план регресії](docs/sprint5/regression-plan.md) · [журнал регресії](docs/sprint5/regression-log.xlsx) · [матриця простежуваності](docs/sprint5/traceability-matrix.xlsx) · [регресійні дефекти](docs/sprint5/defects-regression.md) · [**Звіт про якість**](docs/sprint5/quality-report.pdf) ([docx](docs/sprint5/quality-report.docx)) · [презентація](docs/sprint5/presentation.pdf) · [рецензія](docs/sprint5/review-checklist.md) · [ретро семестру](docs/sprint5/retro-semester.md) · [задачі](docs/sprint5/tasks.md)
+- **Команда:** [статут](docs/team/charter.md)
+- **Спринт 1 — процеси й беклог:** [продукт](docs/sprint1/product.md) · [BPMN-моделі](docs/sprint1/bpmn/README.md) · [беклог](docs/sprint1/bpmn/backlog.md) · [задачі](docs/sprint1/tasks.md) · [ретро](docs/sprint1/retro.md)
+- **Спринт 2 — аудит вимог і стратегія:** [досьє](docs/sprint2/README.md) · [SRS 1.0](docs/sprint2/SRS-1.0.pdf) · [дефекти вимог](docs/sprint2/requirements-defects.md) · [SRS 1.1](docs/sprint2/SRS-1.1.md) · [план тестування](docs/sprint2/test-plan.md) · [презентація](docs/sprint2/dossier-v2.pptx) · [ретро](docs/sprint2/retro.md)
+- **Спринт 3 — тест-кейси й дефекти:** [досьє](docs/sprint3/README.md) · [тест-кейси](docs/sprint3/test-cases.xlsx) · [таблиця задач](docs/sprint3/task-board.xlsx) · [ретро](docs/sprint3/retro.md)
+- **Спринт 4 — автоматизація:** [досьє](docs/sprint4/README.md) · [план](docs/sprint4/plan.md) · [матриця покриття BL](docs/sprint4/coverage-matrix.md) · [UI-сценарії](docs/sprint4/ui-scenarios.md) · [протокол Surefire](docs/sprint4/surefire-summary.md) · [code review](docs/sprint4/code-review.md) · [задачі](docs/sprint4/task-board.md) · [ретро](docs/sprint4/retro.md)
+- **Спринт 5 — регресія і звіт:** [**звіт про якість**](docs/sprint5/quality-report.pdf) ([docx](docs/sprint5/quality-report.docx)) · [презентація](docs/sprint5/presentation.pdf) · [план](docs/sprint5/plan.md) · [план регресії](docs/sprint5/regression-plan.md) · [журнал регресії](docs/sprint5/regression-log.xlsx) · [матриця простежуваності](docs/sprint5/traceability-matrix.xlsx) · [регресійні дефекти](docs/sprint5/defects-regression.md) · [рецензія](docs/sprint5/review-checklist.md) · [ретро семестру](docs/sprint5/retro-semester.md) · [задачі](docs/sprint5/tasks.md)

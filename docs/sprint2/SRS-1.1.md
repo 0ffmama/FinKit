@@ -4,7 +4,7 @@
 **Команда аудиту (Група F):** Фомін Т. В. (КТ/СМ), Бугай Д. С. (ТА), Гонтар М. П. (ІТ)  
 **Версія:** 1.1  
 **Дата оновлення:** 15.10.2026  
-**Репозиторій команди:** [https://github.com/0ffmama/FinKit](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2F0ffmama%2FFinKit)
+**Репозиторій команди:** [https://github.com/0ffmama/FinKit](https://github.com/0ffmama/FinKit)
 
 > Документ підготовлено за результатами командного аудиту специфікації `SRS_02_ФінКит` версії 1.0 у межах Спринта 2. Згідно з правилами простежуваності (п. 4.5 та 4.9 методички), незмінені вимоги наведено дослівно, наявні ідентифікатори не перенумеровуються, вилучені дублікати залишають позначку у таблиці, а новим/розділеним вимогам присвоєно проміжні ідентифікатори (`GUI-45`, `GUI-75`).
 
@@ -60,7 +60,7 @@
 ### 1.4 Посилання
 * Каталог продуктів — картка продукту П2 «ФінКит».
 * Модуль бізнес-логіки «ФінКит» версії 1.0.0 — `README.md` у `code/modules/finkit/v1/`.
-* Поточна версія продукту (demo): [parabank.parasoft.com](https://www.google.com/search?q=https%3A%2F%2Fparabank.parasoft.com%2Fparabank%2Findex.htm); резерв — [GlobalSQA Banking Project](https://www.google.com/search?q=https%3A%2F%2Fwww.globalsqa.com%2FangularJs-protractor%2FBankingProject%2F).
+* Поточна версія продукту (demo): [parabank.parasoft.com](https://parabank.parasoft.com/parabank/index.htm); резерв — [GlobalSQA Banking Project](https://www.globalsqa.com/angularJs-protractor/BankingProject/).
 
 ## 2. Загальний опис
 

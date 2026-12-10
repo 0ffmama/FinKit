@@ -6,7 +6,7 @@
 **Дата:** 20.10.2026  
 **Присутні:** Фомін Т. В., Бугай Д. С., Гонтар М. П.  
 **Модератор (Скрам-майстер):** Фомін Т. В. (`@0ffmama`)  
-**Репозиторій:** [https://github.com/0ffmama/FinKit](https://www.google.com/search?q=https://github.com/0ffmama/FinKit)
+**Репозиторій:** [https://github.com/0ffmama/FinKit](https://github.com/0ffmama/FinKit)
 
 ## 1. Підсумки обговорення процесу (Start / Stop / Continue)
 
