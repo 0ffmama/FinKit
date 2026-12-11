@@ -44,11 +44,13 @@ docs/sprint1 … sprint5/                   досьє якості за спр�
 | :--- | :--- | :--- | :--- | :--- |
 | LoanCalculatorTest | BL-10, BL-20, BL-30 | 5 | Гонтар М. П. | Бугай Д. С. |
 | TransferValidatorTest | BL-40, BL-50 | 9 | Бугай Д. С. | Фомін Т. В. |
-| AccountLedgerTest | BL-70, BL-80 | 6 | Фомін Т. В. | Гонтар М. П. |
+| AccountLedgerTest | BL-70, BL-80 | 8 | Фомін Т. В. | Гонтар М. П. |
 | ui/LoginTest, RegistrationTest, OpenAccountTest, TransferTest | TC-005, 006, 003, 018, 020 | 5 | Фомін Т. В. | Гонтар М. П. |
 | ExampleTest, ui/SmokeUiTest | зразки пакета, у норматив не входять | 3 | — | — |
 
-Збірка на v1: `Tests run: 54, Failures: 10`; на v2: `Tests run: 54, Failures: 4, Errors: 1` (Error — UI-02, дефект demo BUG-26) — кожне падіння відповідає дефекту (порівняння по тестах — [regression-log.xlsx](docs/sprint5/regression-log.xlsx), аркуш «JUnit v1↔v2»).
+Поточний набір (11.12.2026, `-DexcludedGroups=none`): на v1 — `Tests run: 61, Failures: 9`, на v2 — `Tests run: 61, Failures: 4`.
+
+Регресію спринта 5 виконано 07.12.2026 набором до розділення тестів (коміт `8278f3d`), тому в її журналі й звіті — 20 юніт-методів: v1 — `Tests run: 54, Failures: 10`, v2 — `Tests run: 54, Failures: 4, Errors: 1` (Error — UI-02, дефект demo BUG-26). Статуси дефектів модуля на новому наборі ті самі; кожне падіння відповідає дефекту (порівняння по тестах — [regression-log.xlsx](docs/sprint5/regression-log.xlsx), аркуш «JUnit v1↔v2»).
 
 ## 5. Дефекти модуля (статус після регресії v2, 07.12.2026)
 | Bug ID | Вимога | Тест | Severity | Статус |

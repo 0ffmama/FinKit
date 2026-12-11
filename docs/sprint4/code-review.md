@@ -9,4 +9,17 @@
 | AccountLedgerTest | Фомін Т. В. | Гонтар М. П. | так | так | так | так | так | так | — | так | п. 2: однаковий deposit 100 у кожному тесті → винесено в `@BeforeEach`; п. 8: у `withdrawUpToBalanceIsAllowed` виклик обгорнуто в `assertDoesNotThrow`, щоб дефект давав Failure з текстом винятку, а не Error | схвалено, 24.11.2026 |
 | ui/* (Login, Registration, OpenAccount, Transfer) | Фомін Т. В. | Гонтар М. П. | так | так | так | — | — | так | так | так | п. 6–7: реєстрація, вхід і відкриття рахунку дублювались у класах → спільний `ParaBankUiBase`; додано `-Dheaded=true` для демо; 3 прогони поспіль без падінь | схвалено, 24.11.2026 |
 
+## Доопрацювання після рев'ю викладача, 11.12.2026
+Перша рецензія помилково прийняла п. 2 і п. 4 для тестів нижче; у таблиці — стан на 24.11.2026.
+
+| Тест | Пункт | Що було не так | Виправлення |
+| :--- | :-: | :--- | :--- |
+| `LoanCalculatorTest#boundaryParametersAreAccepted` | 2, 4 | у рядку поєднано межі P, r і n: обидва рядки з P = 1000 падали через n = 3 (BUG-17), тож нижню межу суми на v1 не перевірено | 6 рядків, на межі лише один параметр; на v1 падає тільки n = 3 |
+| `LoanCalculatorTest#nullArgumentsThrow` | 2 | null-сума і null-ставка в одному тесті | параметризовано: по рядку на кожну |
+| `AccountLedgerTest#historyIsInChronologicalOrder` | 2 | порядок і незмінність історії разом | незмінність → `historyIsUnmodifiable` |
+| `AccountLedgerTest#nonPositiveAmountsThrowAndKeepBalance` | 2 | deposit і withdraw в одному тесті | `nonPositiveDepositThrowsAndKeepsBalance` і `nonPositiveWithdrawThrowsAndKeepsBalance` |
+| `ui/OpenAccountTest`, `ui/TransferTest` | 1 | не перевірено баланси з ОР TC-018 (кроки 6–7) і TC-020 (крок 7) | додано деталі рахунку, баланси A і B, рядок «Total» |
+
+Повторна рецензія: LoanCalculatorTest — Бугай Д. С., AccountLedgerTest і ui/* — Гонтар М. П.: очікується.
+
 Червоні тести і звіти: L1, L2 → BUG-16, BUG-17; T4, T9 → BUG-18, BUG-19; A3, A5, A4 → BUG-20, BUG-21, BUG-22 (див. [surefire-summary.md](./surefire-summary.md)). Звіти про дефекти рецензує Бугай Д. С. (СМ): рядок `Reviewer` у кожному Issue.

@@ -9,7 +9,10 @@ import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
+import java.math.BigDecimal;
 import java.time.Duration;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 import static org.openqa.selenium.support.ui.ExpectedConditions.*;
 
@@ -72,5 +75,21 @@ abstract class ParaBankUiBase {
         new Select(driver.findElement(By.id("type"))).selectByVisibleText(type);
         driver.findElement(By.cssSelector("input[value='Open New Account']")).click();
         return wait.until(visibilityOfElementLocated(By.id("newAccountId"))).getText();
+    }
+
+    static BigDecimal money(String text) {
+        return new BigDecimal(text.replaceAll("[$,]", ""));
+    }
+
+    /** «Огляд рахунків»: номер рахунку → баланс, у порядку таблиці; рядок «Разом» — під ключем Total. */
+    Map<String, BigDecimal> overview() {
+        driver.get(URL + "overview.htm");
+        wait.until(textToBePresentInElementLocated(By.id("accountTable"), "Total"));
+        Map<String, BigDecimal> balances = new LinkedHashMap<>();
+        driver.findElements(By.cssSelector("#accountTable tbody tr")).stream()
+                .map(row -> row.findElements(By.tagName("td")))
+                .filter(cells -> cells.size() > 1)
+                .forEach(cells -> balances.put(cells.get(0).getText(), money(cells.get(1).getText())));
+        return balances;
     }
 }

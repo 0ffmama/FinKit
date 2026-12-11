@@ -19,7 +19,7 @@
 | # | BL | Тест-клас#метод | Дані → очікувано | Автор | Рецензент | v1 | Дефект |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | L1 | BL-10 | LoanCalculatorTest#monthlyPaymentMatchesAnnuityFormula | 100000/12/12 → 8884.88; 100000/13/12 → 8931.73; 10000/7/6 → 1700.86; 1000000/40/60 → 38751.64 | Гонтар | Бугай | failed [2–4] | BUG-16 |
-| L2 | BL-30 | LoanCalculatorTest#boundaryParametersAreAccepted | (1000,5,3), (1000,40,3), (1000000,5,60), (1000000,40,60) → без винятку | Гонтар | Бугай | failed [1–2] | BUG-17 |
+| L2 | BL-30 | LoanCalculatorTest#boundaryParametersAreAccepted | на межі один параметр, решта всередині: P 1000 / 1000000; r 5 / 40; n 3 / 60 → без винятку | Гонтар | Бугай | failed [5] (n = 3) | BUG-17 |
 | L3 | BL-30 | LoanCalculatorTest#outOfRangeParametersThrow | 6 значень за межами → IAE | Гонтар | Бугай | passed | |
 | L4 | BL-30 | LoanCalculatorTest#nullArgumentsThrow | null сума / ставка → IAE | Гонтар | Бугай | passed | |
 | L5 | BL-20 | LoanCalculatorTest#totalInterestIsPaymentTimesMonthsMinusPrincipal | 100000/12/12 → 6618.56; 50000/18/24 → 9909.04 | Гонтар | Бугай | passed | |
@@ -33,13 +33,15 @@
 | T8 | BL-50 | TransferValidatorTest#ibanFormatBoundaries | 26/27/28 цифр, `ua`, пробіл, null | Бугай | Фомін | passed | |
 | T9 | BL-50 | TransferValidatorTest#invalidToIbanIsReported | to = UA12 → [INVALID_TO_IBAN] | Бугай | Фомін | failed | BUG-19 |
 | A1 | BL-70 | AccountLedgerTest#depositIncreasesBalanceAndAddsEntry | новий рахунок, deposit 500 → 500.00, 1 запис DEPOSIT | Фомін | Гонтар | passed | |
-| A2 | BL-70 | AccountLedgerTest#nonPositiveAmountsThrowAndKeepBalance | null, 0, −0.01 → IAE, баланс 100.00 | Фомін | Гонтар | passed | |
+| A2 | BL-70 | AccountLedgerTest#nonPositiveDepositThrowsAndKeepsBalance | deposit null, 0, −0.01 → IAE, баланс 100.00 | Фомін | Гонтар | passed | |
 | A3 | BL-70 | AccountLedgerTest#withdrawUpToBalanceIsAllowed | 99.99 → 0.01; 100.00 → 0.00 | Фомін | Гонтар | failed [2] | BUG-20 |
 | A4 | BL-70 | AccountLedgerTest#overdraftIsRejectedAndBalanceUnchanged | 100.01 з 100.00 → IAE, баланс 100.00 | Фомін | Гонтар | failed | BUG-22 |
-| A5 | BL-70 | AccountLedgerTest#historyIsInChronologicalOrder | deposit, withdraw → [DEPOSIT, WITHDRAWAL]; add → UnsupportedOperationException | Фомін | Гонтар | failed | BUG-21 |
+| A5 | BL-70 | AccountLedgerTest#historyIsInChronologicalOrder | deposit, withdraw → [DEPOSIT, WITHDRAWAL] | Фомін | Гонтар | failed | BUG-21 |
 | A6 | BL-80 | AccountLedgerTest#amountsAreRoundedHalfUpToCents | 10.125 → +10.13; 0.005 → +0.01; 2.344 → +2.34 | Фомін | Гонтар | passed | |
+| A7 | BL-70 | AccountLedgerTest#nonPositiveWithdrawThrowsAndKeepsBalance | withdraw null, 0, −0.01 → IAE, баланс 100.00 | Фомін | Гонтар | passed | |
+| A8 | BL-70 | AccountLedgerTest#historyIsUnmodifiable | add до history() → UnsupportedOperationException | Фомін | Гонтар | passed | |
 
-Разом 20 тест-методів: Гонтар 5, Бугай 9, Фомін 6 (норматив ≥ 12, ≥ 3 на особу). Позначки рецензентів і зауваження — [code-review.md](./code-review.md).
+Разом 22 тест-методи: Гонтар 5, Бугай 9, Фомін 8 (норматив ≥ 12, ≥ 3 на особу). Позначки рецензентів і зауваження — [code-review.md](./code-review.md).
 
 ## 3. Покриття вимог BL
 | BL | Тести | Покрито? |
@@ -50,7 +52,7 @@
 | BL-40 | T1–T7 | так |
 | BL-50 | T8, T9 | так |
 | BL-60 | — | ні: відсутність мережевих викликів не перевіряється assert-ом; непрямо — набір проходить офлайн |
-| BL-70 | A1–A5 | так |
+| BL-70 | A1–A5, A7, A8 | так |
 | BL-80 | A6 | частково: конструктора з початковим балансом немає в API модуля (X2, питання до розробників) |
 
 **X1.** SRS-1.1 (BL-70) вимагає для овердрафту `IllegalArgumentException`, модуль кидає `IllegalStateException` → тест A4 написано за SRS, розбіжність зареєстровано як BUG-22 (minor).

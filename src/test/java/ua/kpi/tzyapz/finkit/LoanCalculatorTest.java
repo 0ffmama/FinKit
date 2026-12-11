@@ -1,7 +1,6 @@
 package ua.kpi.tzyapz.finkit;
 
 import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
@@ -21,9 +20,9 @@ class LoanCalculatorTest {
         assertEquals(new BigDecimal(expected), calc.monthlyPayment(new BigDecimal(p), new BigDecimal(r), n));
     }
 
-    // BUG-17: строк 3 міс. відхиляється
-    @ParameterizedTest(name = "BL-30: межі включно P={0}, r={1}%, n={2}")
-    @CsvSource({"1000,5,3", "1000,40,3", "1000000,5,60", "1000000,40,60"})
+    // У кожному рядку на межі лише один параметр. BUG-17: строк 3 міс. відхиляється
+    @ParameterizedTest(name = "BL-30: межа включно P={0}, r={1}%, n={2}")
+    @CsvSource({"1000,12,12", "1000000,12,12", "100000,5,12", "100000,40,12", "100000,12,3", "100000,12,60"})
     void boundaryParametersAreAccepted(String p, String r, int n) {
         assertDoesNotThrow(() -> calc.monthlyPayment(new BigDecimal(p), new BigDecimal(r), n));
     }
@@ -34,12 +33,10 @@ class LoanCalculatorTest {
         assertThrows(IllegalArgumentException.class, () -> calc.monthlyPayment(new BigDecimal(p), new BigDecimal(r), n));
     }
 
-    @Test
-    @DisplayName("BL-30: null як сума або ставка — IllegalArgumentException")
-    void nullArgumentsThrow() {
-        assertAll(
-                () -> assertThrows(IllegalArgumentException.class, () -> calc.monthlyPayment(null, BigDecimal.TEN, 12)),
-                () -> assertThrows(IllegalArgumentException.class, () -> calc.monthlyPayment(new BigDecimal("100000"), null, 12)));
+    @ParameterizedTest(name = "BL-30: null відхиляється, P={0}, r={1}%")
+    @CsvSource({",12", "100000,"})
+    void nullArgumentsThrow(BigDecimal p, BigDecimal r) {
+        assertThrows(IllegalArgumentException.class, () -> calc.monthlyPayment(p, r, 12));
     }
 
     @ParameterizedTest(name = "BL-20: P={0}, r={1}%, n={2} → переплата {3}")

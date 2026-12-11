@@ -40,15 +40,20 @@ class AccountLedgerTest {
                 () -> assertEquals(new BigDecimal("500.00"), e.balanceAfter()));
     }
 
-    @ParameterizedTest(name = "BL-70: сума {0} відхиляється, баланс не змінюється")
+    @ParameterizedTest(name = "BL-70: зарахування {0} відхиляється, баланс не змінюється")
     @NullSource
     @ValueSource(strings = {"0", "-0.01"})
-    void nonPositiveAmountsThrowAndKeepBalance(String amount) {
-        BigDecimal a = amount == null ? null : new BigDecimal(amount);
-        assertAll(
-                () -> assertThrows(IllegalArgumentException.class, () -> ledger.deposit(a)),
-                () -> assertThrows(IllegalArgumentException.class, () -> ledger.withdraw(a)),
-                () -> assertEquals(new BigDecimal("100.00"), ledger.balance()));
+    void nonPositiveDepositThrowsAndKeepsBalance(BigDecimal amount) {
+        assertThrows(IllegalArgumentException.class, () -> ledger.deposit(amount));
+        assertEquals(new BigDecimal("100.00"), ledger.balance());
+    }
+
+    @ParameterizedTest(name = "BL-70: списання {0} відхиляється, баланс не змінюється")
+    @NullSource
+    @ValueSource(strings = {"0", "-0.01"})
+    void nonPositiveWithdrawThrowsAndKeepsBalance(BigDecimal amount) {
+        assertThrows(IllegalArgumentException.class, () -> ledger.withdraw(amount));
+        assertEquals(new BigDecimal("100.00"), ledger.balance());
     }
 
     // BUG-20: не можна списати весь баланс
@@ -70,13 +75,18 @@ class AccountLedgerTest {
 
     // BUG-21: історія у зворотному порядку
     @Test
-    @DisplayName("BL-70: історія хронологічна і незмінна")
+    @DisplayName("BL-70: історія в порядку виконання операцій")
     void historyIsInChronologicalOrder() {
         ledger.withdraw(new BigDecimal("20.50"));
+        assertEquals(List.of(DEPOSIT, WITHDRAWAL), ledger.history().stream().map(LedgerEntry::type).toList());
+    }
+
+    @Test
+    @DisplayName("BL-70: історію не можна змінити ззовні")
+    void historyIsUnmodifiable() {
         List<LedgerEntry> h = ledger.history();
-        assertAll(
-                () -> assertIterableEquals(List.of(DEPOSIT, WITHDRAWAL), h.stream().map(LedgerEntry::type).toList()),
-                () -> assertThrows(UnsupportedOperationException.class, () -> h.add(h.get(0))));
+        LedgerEntry entry = h.get(0);
+        assertThrows(UnsupportedOperationException.class, () -> h.add(entry));
     }
 
     @ParameterizedTest(name = "BL-80: deposit {0} → +{1}")
