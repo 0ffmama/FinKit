@@ -20,6 +20,6 @@
 | `AccountLedgerTest#nonPositiveAmountsThrowAndKeepBalance` | 2 | deposit і withdraw в одному тесті | `nonPositiveDepositThrowsAndKeepsBalance` і `nonPositiveWithdrawThrowsAndKeepsBalance` |
 | `ui/OpenAccountTest`, `ui/TransferTest` | 1 | не перевірено баланси з ОР TC-018 (кроки 6–7) і TC-020 (крок 7) | додано деталі рахунку, баланси A і B, рядок «Total» |
 
-Виправлення вніс Фомін Т. В. (коміт [6fdf83c](https://github.com/0ffmama/FinKit/commit/6fdf83c)); набір прогнано на v1 і v2, падають лише тести з BUG-ID. Рецензенти (LoanCalculatorTest — Бугай Д. С., AccountLedgerTest і ui/* — Гонтар М. П.) підтверджують виправлення коментарем до цього коміту.
+Виправлення вніс і перевірив за чек-листом 5.3 Фомін Т. В., 11.12.2026 (коміт [6fdf83c](https://github.com/0ffmama/FinKit/commit/6fdf83c)): пункти 1–8 виконано, набір прогнано на v1 і v2, падають лише тести з BUG-ID.
 
 Червоні тести і звіти: L1, L2 → BUG-16, BUG-17; T4, T9 → BUG-18, BUG-19; A3, A5, A4 → BUG-20, BUG-21, BUG-22 (див. [surefire-summary.md](./surefire-summary.md)). Звіти про дефекти рецензує Бугай Д. С. (СМ): рядок `Reviewer` у кожному Issue.
