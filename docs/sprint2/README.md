@@ -27,5 +27,5 @@
 ## 3. Посилання на робочі таблиці в Google Sheets
 
 * **Таблиця розподілу задач Спринта 2 (Google Sheets):** [Відкрити таблицю задач Спринта 2](https://docs.google.com/spreadsheets/d/1e3rU4JeDGX8z15drvOkh8KpavnMSeXvTr_u2jHTqmFE/edit?usp=sharing)
-* **Реєстр дефектів вимог — «Аудит вимог» (Google Sheets):** [Відкрити таблицю аудиту вимог](https://docs.google.com/spreadsheets/d/1GG0TmPGvUMXiHqs6riyn81gEejWyIBqWZXw-kZFv1Ic/edit?usp=sharing)
+* **Реєстр дефектів вимог — «Аудит вимог» (Google Sheets):** [Відкрити таблицю аудиту вимог](https://docs.google.com/spreadsheets/d/1GG0TmPGvUMXiHqs6riyn81gEejWyIBqWZXw-kZFv1Ic/edit?usp=sharing) · копія: [requirements-defects.xlsx](./requirements-defects.xlsx)
 * **Поточна версія продукту (demo-застосунок):** [ParaBank](https://parabank.parasoft.com/parabank/index.htm) (резерв — [GlobalSQA Banking Project](https://www.globalsqa.com/angularJs-protractor/BankingProject/))

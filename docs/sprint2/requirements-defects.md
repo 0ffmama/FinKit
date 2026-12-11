@@ -4,7 +4,7 @@
 **Команда (Група F):** Фомін Т. В. (КТ/СМ), Бугай Д. С. (ТА), Гонтар М. П. (ІТ)  
 **Спринт:** Спринт 2 «Аудит вимог і стратегія тестування»  
 **Дата аудиту:** 18.10.2026  
-**Посилання на Google Таблицю командного аудиту:** [Аудит вимог (Google Sheets)](https://docs.google.com/spreadsheets/d/1GG0TmPGvUMXiHqs6riyn81gEejWyIBqWZXw-kZFv1Ic/edit?usp=sharing)  
+**Посилання на Google Таблицю командного аудиту:** [Аудит вимог (Google Sheets)](https://docs.google.com/spreadsheets/d/1GG0TmPGvUMXiHqs6riyn81gEejWyIBqWZXw-kZFv1Ic/edit?usp=sharing) · копія: [requirements-defects.xlsx](./requirements-defects.xlsx)  
 **Репозиторій команди:** [https://github.com/0ffmama/FinKit](https://github.com/0ffmama/FinKit)
 
 ## 1. Матриця розподілу розділів `SRS_02_ФінКит` (подвійний незалежний аудит)
