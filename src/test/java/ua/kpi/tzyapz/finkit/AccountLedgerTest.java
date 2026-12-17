@@ -73,6 +73,14 @@ class AccountLedgerTest {
                 () -> assertEquals(new BigDecimal("100.00"), ledger.balance()));
     }
 
+    @Test
+    @DisplayName("BUG-22: відхилений овердрафт не додає запис у історію")
+    void overdraftIsRejectedWithoutHistoryEntry() {
+        assertThrows(IllegalArgumentException.class, () -> ledger.withdraw(new BigDecimal("250.00")));
+        assertEquals(new BigDecimal("100.00"), ledger.balance());
+        assertEquals(1, ledger.history().size());
+    }
+
     // BUG-21: історія у зворотному порядку
     @Test
     @DisplayName("BL-70: історія в порядку виконання операцій")

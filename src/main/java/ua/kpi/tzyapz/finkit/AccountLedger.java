@@ -31,13 +31,12 @@ public final class AccountLedger {
      * Списує кошти з рахунку; овердрафт заборонено.
      *
      * @param amount сума списання, грн (має бути додатною)
-     * @throws IllegalArgumentException якщо сума нульова або від'ємна
-     * @throws IllegalStateException    якщо сума перевищує поточний баланс
+     * @throws IllegalArgumentException якщо сума нульова, від'ємна або перевищує поточний баланс
      */
     public void withdraw(BigDecimal amount) {
         BigDecimal value = requirePositive(amount);
-        if (value.compareTo(balance) >= 0) {
-            throw new IllegalStateException("Овердрафт заборонено: недостатньо коштів");
+        if (value.compareTo(balance) > 0) {
+            throw new IllegalArgumentException("Овердрафт заборонено: недостатньо коштів");
         }
         balance = balance.subtract(value);
         entries.add(new LedgerEntry(LedgerEntry.Type.WITHDRAWAL, value, balance));
